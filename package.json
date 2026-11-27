@@ -1,8 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "restart": "node command.js",
-    "start": "node index.js"
+    "restart": "node script/refeesh-commands.js",
+    "start": "node src/index.js"
   },
   "dependencies": {
     "discord.js": "^14.27.0",
