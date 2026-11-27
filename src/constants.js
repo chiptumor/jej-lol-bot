@@ -1,0 +1,34 @@
+export const ALIASES = {
+  gleegloo: "gle",
+  gleg: "gle",
+  spike: "spikedog",
+  yosh: "yosho",
+  flb: "flube",
+  floob: "flube",
+  pol: "politics",
+  mil: "military",
+  boymod: "boymoder",
+};
+
+export const DOMAINS = {
+  gle: "glegle.gallery",
+  bury: "bury.pink",
+  flube: "flube.supply",
+  spikedog: "spikedog.school",
+  yosho: "yosho.io",
+  politics: "politics.lol",
+  boymoder: "boymoders.com",
+};
+
+export const SITE_SPECIFIC_TAGS = {
+  beary: "bury",
+  ebil: "bury",
+  spikeman: "yosho",
+  military: "politics",
+};
+
+export const SHORTHAND_TAGS = {
+  dgif: ["dance", "gif"],
+  jam: ["dance", "gif"],
+  jamming: ["dance", "gif"],
+};

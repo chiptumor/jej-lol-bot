@@ -1,13 +1,3 @@
-/******************************************************************************
- * i started writing this while sober of adderall, purely because i wanted    *
- * the end result and not because i actually wanted to write code. the        *
- * current state of the code is pure buttshit and i plan to refactor it ten-  *
- * fold the next time im on adderall.                                         *
- *                                                                            *
- * please do not poke fun at me for the quality of this code unless and until *
- * i have rewritten it. thanks                                                *
- *************************************************************************//***/
-
 import * as Discord from "discord.js";
 import * as Dotenv from "dotenv";
 import { getPost } from "./get-post.js";
