@@ -1,3 +1,5 @@
+export const FILTER_AI = false;
+
 export const ALIASES = {
   gleegloo: "gle",
   gleg: "gle",
@@ -9,6 +11,8 @@ export const ALIASES = {
   mil: "military",
   boymod: "boymoder",
 };
+
+export const DEFAULT_DOMAIN = "jej.lol";
 
 export const DOMAINS = {
   gle: "glegle.gallery",
