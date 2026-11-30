@@ -92,12 +92,3 @@ export function getCandidates(query) {
     return `https://${result.domain}/api/random-post?q=${query}`;
   });
 }
-
-[
-  "glejoy",
-  "joygle",
-  "jingle",
-  "chip",
-  "beary",
-  "skribbl"
-].forEach(i => console.log(getCandidates(i)));
