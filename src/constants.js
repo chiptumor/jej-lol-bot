@@ -36,3 +36,8 @@ export const SHORTHAND_TAGS = {
   jam: ["dance", "gif"],
   jamming: ["dance", "gif"],
 };
+
+export const EXCLUDED_TAGS = [
+  "gartic_phone",
+  "skribbl"
+];

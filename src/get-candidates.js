@@ -17,7 +17,7 @@ function buildResult(tags) {
       continue;
     
     if (constant.SHORTHAND_TAGS[tag]) {
-      query.push(...const.SHORTHAND_TAGS[tag]);
+      query.push(...constant.SHORTHAND_TAGS[tag]);
       continue;
     }
     
@@ -37,19 +37,16 @@ function buildResult(tags) {
         query.unshift(site);
     }
     
-    const unique = [...new Set(query)];
     return {
-      query: unique.join(" ").trim(),
-      queryTags: unique,
+      query: [...new Set(query)],
       domain: domain
     };
   }
 }
 
-export function queryToUrl(query) {
+export function getCandidates(query) {
   const tags = query.replaceAll(",", " ").split(" ").filter(Boolean);
-  const primary = buildResult(tags);
-  const interpretations = [primary];
+  const interpretations = [buildResult(tags)];
   
   const firstTag = tags[0] ?? "";
   if (!siteGlueTags.has(firstTag)) {
@@ -58,7 +55,8 @@ export function queryToUrl(query) {
       if (
         siteTag.length < firstTag.length
         && siteTag.length > prefix.length
-        && firstTag.startsWith(siteTag))
+        && firstTag.startsWith(siteTag)
+      )
         prefix = siteTag;
         
     const gleTag = "gle";
@@ -80,6 +78,26 @@ export function queryToUrl(query) {
       ]));
     }
   }
-  
-  // ...
+
+  return interpretations.map(result => {
+    const excluded = constant.EXCLUDED_TAGS
+      .filter(tag => !result.query.includes(`-${tag}`))
+      .map(tag => `-${tag}`);
+    
+    if (constant.FILTER_AI)
+      if (["ai", "-ai"].every(t => !result.query.includes(t)))
+        excluded.push("-ai");
+    
+    const query = [...result.query, ...excluded].join(" ").trim();
+    return `https://${result.domain}/api/random-post?q=${query}`;
+  });
 }
+
+[
+  "glejoy",
+  "joygle",
+  "jingle",
+  "chip",
+  "beary",
+  "skribbl"
+].forEach(i => console.log(getCandidates(i)));
