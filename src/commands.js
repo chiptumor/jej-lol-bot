@@ -4,7 +4,7 @@ const adminId = "1346147093584019467";
 
 export const commands = {
   booru(interaction) {
-    getPost(interaction.options.getString("query"))
+    getPost(interaction.options.getString("query") ?? "")
     .then(response => interaction.reply(response));
   },
   jej(interaction) {
