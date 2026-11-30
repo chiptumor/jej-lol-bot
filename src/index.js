@@ -8,20 +8,28 @@ Dotenv.config();
 // client
 
 const client = new Discord.Client({ intents: [
-    Discord.GatewayIntentBits.Guilds,
-    Discord.GatewayIntentBits.GuildMessages,
-    Discord.GatewayIntentBits.MessageContent
+  Discord.GatewayIntentBits.Guilds,
+  Discord.GatewayIntentBits.GuildMessages,
+  Discord.GatewayIntentBits.MessageContent
 ]});
 
 client.on(Discord.Events.InteractionCreate, function onCommand(interaction) {
+  try {
     commands[interaction.commandName](interaction);
+  } catch (error) {
+    console.log("JEJ ERROR:", error);
+  }
 });
 client.on(Discord.Events.MessageCreate, function onMessage(message) {
+  try {
     if (!message.content.match(/^::/m)) return;
 
     getPost(message.content.match(/^::+(.*)/m)[1])
     .then(response => message.channel.send(response))
-    .catch(() => console.info("couldn't reply:", message.channelId));
+    .catch(e => { throw e; });
+  } catch (error) {
+    console.log("JEJ ERROR:", error);
+  }
 });
 
 client.login(process.env.TOKEN);

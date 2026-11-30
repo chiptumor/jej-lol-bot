@@ -1,4 +1,4 @@
-export const FILTER_AI = false;
+export const PREFER_NO_AI = true;
 
 export const ALIASES = {
   gleegloo: "gle",

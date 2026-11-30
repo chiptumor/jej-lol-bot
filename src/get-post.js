@@ -1,44 +1,22 @@
-const API_URL = "https://jej.lol";
+import { getCandidates } from "./get-candidates.js";
 
-function getUrl(path) {
-    return API_URL + path;
-}
+export async function getPost(query) {
 
-export async function getPost(search) {
-    const query = finalizeQuery(search);
+  const candidates = getCandidates(query);
+  console.debug(candidates);
+  const promises = candidates.map(async candidate => {
+    const json = await fetch(candidate.url).then(r => r.json());
+    console.debug(json);
+    return {
+      path: json.url,
+      domain: candidate.domain
+    };
+  });
+  const posts = await Promise.all(promises);
+  console.debug(posts);
 
-    const post = await fetch(getUrl("/api/random-post?q=" + query))
-        .then(r => r.json());
-
-    if (post.url === "")
-        return "no image found";
-    if (!post.contentUrl)
-        return `unknown error (${ JSON.stringify(post) })`;
-
-    return getUrl(post.contentUrl);
-}
-
-function finalizeQuery(query) {
-    if (!query) return "id:0..";
-
-    let final = query;
-
-    [ // array of functions to run for each tag
-        tag => // glegle
-            // dont replace negate tokens
-            /* if a negate token has "gle" the search would appear bugged *
-             * e.g. "-jingle" --> "-jin glegle"                           *
-             * e.g. "-gleep" --> "- glegle ep"                            */
-            tag[0] === "-"
-                ? tag
-                : tag.replace(/(gle)+/g, " glegle ")
-    ]
-    .forEach(
-        func => final = final
-            .split(" ")
-            .map(func)
-            .join(" ")
-    );
-    
-    return final;
+  const first = posts.find(j => j.path);
+  console.debug(first);
+  if (!first) return "no image found";
+  else return `https://${first.domain}${first.path}`;
 }

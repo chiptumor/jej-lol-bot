@@ -11,8 +11,6 @@ function buildResult(tags) {
   let domain = constant.DEFAULT_DOMAIN;
   
   for (let tag of tags) {
-    const isDefault = domain === constant.DEFAULT_DOMAIN;
-    
     if (!(tag = (constant.ALIASES[tag] ?? tag).trim()))
       continue;
     
@@ -21,27 +19,25 @@ function buildResult(tags) {
       continue;
     }
     
-    if (isDefault && constant.DOMAINS[tag]) {
+    query.push(tag);
+    
+    if (constant.DOMAINS[tag]) {
       domain = constant.DOMAINS[tag];
       continue;
     }
     
-    query.push(tag);
-    
     if (constant.SITE_SPECIFIC_TAGS[tag]) {
       const site = constant.SITE_SPECIFIC_TAGS[tag];
       
-      if (isDefault)
-        domain = constant.DOMAINS[site];
-      else
-        query.unshift(site);
+      domain = constant.DOMAINS[site];
+      query.unshift(site);
     }
-    
-    return {
-      query: [...new Set(query)],
-      domain: domain
-    };
   }
+    
+  return {
+    query: [...new Set(query)],
+    domain: domain
+  };
 }
 
 export function getCandidates(query) {
@@ -64,7 +60,7 @@ export function getCandidates(query) {
     if (prefix) {
       interpretations.push(buildResult([
         prefix,
-        firstTag.slice(0, -gleTag.length),
+        firstTag.slice(prefix.length),
         ...tags.slice(1)
       ]));
     } else if (
@@ -83,12 +79,18 @@ export function getCandidates(query) {
     const excluded = constant.EXCLUDED_TAGS
       .filter(tag => !result.query.includes(`-${tag}`))
       .map(tag => `-${tag}`);
-    
-    if (constant.FILTER_AI)
-      if (["ai", "-ai"].every(t => !result.query.includes(t)))
-        excluded.push("-ai");
-    
+      
     const query = [...result.query, ...excluded].join(" ").trim();
-    return `https://${result.domain}/api/random-post?q=${query}`;
+    const softExclude = (
+      constant.PREFER_NO_AI
+      && ["ai", "-ai"].every(t => !result.query.includes(t))
+    )
+      ? "&soft_exclude=ai"
+      : "";
+    
+    return {
+      ...result,
+      url: `https://${result.domain}/api/random-post?q=${query}${softExclude}`
+    };
   });
 }
