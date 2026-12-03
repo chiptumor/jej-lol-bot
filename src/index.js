@@ -13,6 +13,8 @@ const client = new Discord.Client({ intents: [
   Discord.GatewayIntentBits.MessageContent
 ]});
 
+await client.login(process.env.TOKEN);
+
 client.on(Discord.Events.InteractionCreate, function onCommand(interaction) {
   try {
     commands[interaction.commandName](interaction);
@@ -32,4 +34,13 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
   }
 });
 
-client.login(process.env.TOKEN);
+const chiptumor = await client.users.fetch("1346147093584019467");
+client.on(Discord.Events.Error, function onError(error) {
+  console.error(error);
+  chiptumor.send(
+`error caught:
+\`\`\`json
+${JSON.stringify(error, null, 2)}
+\`\`\``
+  );
+});
