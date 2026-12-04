@@ -31,7 +31,7 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
         "36596", "36722", "36786", "36788", "36792", "36820", "36696", "36997",
       ];
       const id = ids[Math.floor(Math.random() * ids.length)];
-      message.channel.send(`https://jej.lol/${id}.png`);
+      message.channel.send(await getPost(`id:${id}`);
       return;
     }
 
