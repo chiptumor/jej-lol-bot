@@ -26,6 +26,15 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
   try {
     if (!message.content.match(/^::/m)) return;
 
+    if (message.author.id === "617890440146059268") {
+      const ids = [
+        "36596", "36722", "36786", "36788", "36792", "36820", "36696", "36997",
+      ];
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      message.channel.send(`https://jej.lol/${id}.png`);
+      return;
+    }
+
     getPost(message.content.match(/^::+(.*)/m)[1])
     .then(response => message.channel.send(response))
     .catch(e => { throw e; });
