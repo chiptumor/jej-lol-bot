@@ -15,14 +15,14 @@ const client = new Discord.Client({ intents: [
 
 await client.login(process.env.TOKEN);
 
-client.on(Discord.Events.InteractionCreate, function onCommand(interaction) {
+client.on(Discord.Events.InteractionCreate, async function onCommand(interaction) {
   try {
-    commands[interaction.commandName](interaction);
+    await commands[interaction.commandName](interaction);
   } catch (error) {
     console.warn("uncaught interaction error:", error);
   }
 });
-client.on(Discord.Events.MessageCreate, function onMessage(message) {
+client.on(Discord.Events.MessageCreate, async function onMessage(message) {
   try {
     if (!message.content.match(/^::/m)) return;
 
@@ -31,7 +31,7 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
         "36596", "36722", "36786", "36788", "36792", "36820", "36696", "36997",
       ];
       const id = ids[Math.floor(Math.random() * ids.length)];
-      message.channel.send(await getPost(`id:${id}`);
+      message.channel.send(await getPost(`id:${id}`));
       return;
     }
 
@@ -45,12 +45,6 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
 });
 
 const chiptumor = await client.users.fetch("1346147093584019467");
-client.on(Discord.Events.Error, function onError(error) {
-  console.error(error);
-  chiptumor.send(
-`error caught:
-\`\`\`json
-${JSON.stringify(error, null, 2)}
-\`\`\``
-  );
+client.on(Discord.Events.Error, async function onError(error) {
+  console.warn("uncaught client error:", error);
 });
