@@ -19,7 +19,7 @@ client.on(Discord.Events.InteractionCreate, function onCommand(interaction) {
   try {
     commands[interaction.commandName](interaction);
   } catch (error) {
-    console.log("JEJ ERROR:", error);
+    console.warn("uncaught interaction error:", error);
   }
 });
 client.on(Discord.Events.MessageCreate, function onMessage(message) {
@@ -35,11 +35,12 @@ client.on(Discord.Events.MessageCreate, function onMessage(message) {
       return;
     }
 
-    getPost(message.content.match(/^::+(.*)/m)[1])
-    .then(response => message.channel.send(response))
-    .catch(e => { throw e; });
+    await getPost(message.content.match(/^::+(.*)/m)[1])
+      .then(response => message.channel.send(response)
+        .catch(() => null)
+      );
   } catch (error) {
-    console.log("JEJ ERROR:", error);
+    console.warn("uncaught message error:", error);
   }
 });
 
